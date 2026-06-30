@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>环球旅行家 - 高端定制旅游平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0EA5E9',
+            secondary: '#7C3AED',
+            accent: '#F43F5E',
+            dark: '#0F172A',
+          },
+          fontFamily: {
+            serif: ['Noto Serif SC', 'serif'],
+            sans: ['Nunito', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --primary: #0EA5E9;
+      --secondary: #7C3AED;
+      --accent: #F43F5E;
+      --dark: #0F172A;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+      background: #0F172A;
+    }
+
+    /* ── Glass Utilities ── */
+    .glass {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .glass-light {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    /* ── Text gradient ── */
+    .text-gradient {
+      background: linear-gradient(135deg, #0EA5E9, #7C3AED);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* ── Navbar ── */
+    #navbar {
+      position: fixed; top: 0; width: 100%; z-index: 50;
+      transition: all 0.4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(15,23,42,0.92);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ── Hero ── */
+    #home {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://picsum.photos/id/1036/1920/1080');
+      background-size: cover; background-position: center;
+      transform: scale(1.08);
+      transition: transform 8s ease;
+    }
+    #home:hover .hero-bg { transform: scale(1.0); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(14,165,233,0.18) 0%, rgba(15,23,42,0.72) 60%, rgba(124,58,237,0.25) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 10;
+      text-align: center; padding: 0 1rem;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(14,165,233,0.2); border: 1px solid rgba(14,165,233,0.4);
+      color: #7DD3FC; border-radius: 100px; padding: 6px 18px;
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+      animation: fadeDown 0.8s ease both;
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(2.8rem, 9vw, 5.5rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.9s 0.15s ease both;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255,255,255,0.82);
+      max-width: 640px; margin: 0 auto 2.5rem;
+      animation: fadeUp 0.9s 0.3s ease both;
+    }
+    .hero-btns {
+      display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
+      animation: fadeUp 0.9s 0.45s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0EA5E9, #7C3AED);
+      color: #fff; padding: 14px 36px; border-radius: 100px;
+      font-weight: 700; font-size: 1rem;
+      box-shadow: 0 8px 32px rgba(14,165,233,0.35);
+      transition: all 0.3s; border: none; cursor: pointer; text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(14,165,233,0.5); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.12); backdrop-filter: blur(8px);
+      color: #fff; padding: 14px 36px; border-radius: 100px;
+      font-weight: 700; font-size: 1rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: all 0.3s; cursor: pointer; text-decoration: none;
+      display: inline-block;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.22); transform: translateY(-3px); }
+
+    /* ── Stats Bar ── */
+    .stats-bar {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px; padding: 1.2rem 2rem;
+      display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;
+      max-width: 600px; margin: 3rem auto 0;
+      animation: fadeUp 1s 0.6s ease both;
+    }
+    .stat-item { text-align: center; }
+    .stat-num { font-family: 'Noto Serif SC', serif; font-size: 1.6rem; font-weight: 900; color: #fff; }
+    .stat-lbl { font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+    /* ── Scroll indicator ── */
+    .scroll-cue {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 10;
+    }
+    .scroll-line {
+      width: 2px; height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+      animation: scrollLine 2s ease infinite;
+    }
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+      50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+    }
+    .scroll-txt { font-size: 0.7rem; color: rgba(255,255,255,0.45); letter-spacing: 0.1em; }
+
+    /* ── Section basics ── */
+    section { position: relative; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #0EA5E9, #7C3AED);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900; color: #0F172A; line-height: 1.2;
+    }
+    .section-title.light { color: #fff; }
+
+    /* ── Destinations ── */
+    #destinations { background: #F8FAFC; padding: 7rem 0; }
+    .card {
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+    .card:hover { transform: translateY(-12px); box-shadow: 0 24px 60px rgba(0,0,0,0.14); }
+    .card-img { height: 220px; overflow: hidden; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .card:hover .card-img img { transform: scale(1.1); }
+    .card-badge {
+      position: absolute; top: 16px; left: 16px;
+      background: rgba(15,23,42,0.7); backdrop-filter: blur(8px);
+      color: #fff; border-radius: 100px; padding: 4px 14px;
+      font-size: 0.72rem; font-weight: 700;
+    }
+    .card-body { padding: 1.5rem; }
+    .card-price { font-size: 1.15rem; font-weight: 800; color: #0EA5E9; }
+    .stars { color: #FBBF24; }
+    .card-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: #0EA5E9; font-weight: 700; font-size: 0.9rem;
+      text-decoration: none; margin-top: 1rem;
+      transition: gap 0.2s;
+    }
+    .card-link:hover { gap: 10px; color: #7C3AED; }
+
+    /* ── Services ── */
+    #services {
+      background: linear-gradient(145deg, #0F172A 0%, #1E1B4B 100%);
+      padding: 7rem 0;
+    }
+    .service-card {
+      border-radius: 24px; padding: 2rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+      transition: all 0.35s ease;
+      text-decoration: none; display: block; color: inherit;
+    }
+    .service-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-8px);
+      border-color: rgba(14,165,233,0.4);
+      box-shadow: 0 20px 50px rgba(14,165,233,0.15);
+    }
+    .service-icon {
+      width: 68px; height: 68px; margin: 0 auto 1.2rem;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0EA5E9, #7C3AED);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; color: #fff;
+      box-shadow: 0 8px 24px rgba(14,165,233,0.3);
+    }
+
+    /* ── Reviews ── */
+    #reviews { background: #F8FAFC; padding: 7rem 0; }
+    .review-card {
+      background: #fff; border-radius: 24px;
+      padding: 2rem; box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      transition: all 0.35s ease; text-decoration: none; display: block;
+      border: 2px solid transparent;
+    }
+    .review-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+      border-color: rgba(14,165,233,0.2);
+    }
+    .review-text { color: #475569; font-style: italic; line-height: 1.7; margin: 1rem 0 1.5rem; }
+    .reviewer-name { font-weight: 800; color: #0F172A; }
+    .reviewer-sub { font-size: 0.82rem; color: #94A3B8; }
+
+    /* ── Booking ── */
+    #booking {
+      background: linear-gradient(135deg, #0EA5E9 0%, #7C3AED 100%);
+      padding: 7rem 0;
+    }
+    .booking-box {
+      max-width: 700px; margin: 0 auto;
+      background: #fff; border-radius: 32px;
+      padding: 3rem; box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    }
+    .form-input {
+      width: 100%; padding: 14px 20px; border-radius: 14px;
+      background: #F1F5F9; border: 2px solid transparent;
+      outline: none; transition: all 0.25s; font-size: 0.95rem;
+      font-family: 'Nunito', sans-serif;
+    }
+    .form-input:focus { background: #fff; border-color: #0EA5E9; box-shadow: 0 0 0 4px rgba(14,165,233,0.12); }
+
+    /* ── Footer ── */
+    footer { background: #060D1F; color: #fff; padding: 4rem 0 2rem; }
+    .footer-link { color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; display: block; margin-bottom: 10px; }
+    .footer-link:hover { color: #0EA5E9; }
+
+    /* ── Chat ── */
+    .chat-scroll::-webkit-scrollbar { width: 4px; }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #0EA5E9, #7C3AED);
+      border-radius: 10px;
+    }
+    @keyframes typing { 0%,100%{opacity:0.3}50%{opacity:1} }
+    .typing-dot { animation: typing 1.4s infinite; display: inline-block; }
+
+    /* ── 3D Desktop Pet ── */
+    #pet-container {
+      position: fixed; bottom: 90px; right: 24px; z-index: 8888;
+      display: flex; flex-direction: column; align-items: center;
+      cursor: pointer; user-select: none;
+    }
+    #pet-bubble {
+      background: #fff;
+      border: 2px solid rgba(14,165,233,0.35);
+      border-radius: 16px 16px 16px 4px;
+      padding: 8px 14px; font-size: 0.78rem; font-weight: 700;
+      color: #0F172A; box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      margin-bottom: 8px; white-space: nowrap;
+      animation: bubblePop 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+      max-width: 160px; white-space: normal; text-align: center;
+      line-height: 1.4;
+    }
+    @keyframes bubblePop {
+      from { opacity:0; transform: scale(0.7) translateY(8px); }
+      to   { opacity:1; transform: scale(1) translateY(0); }
+    }
+    #pet-canvas {
+      width: 90px; height: 90px;
+      filter: drop-shadow(0 8px 16px rgba(14,165,233,0.35));
+      animation: petFloat 3s ease-in-out infinite;
+      transition: transform 0.2s;
+    }
+    #pet-canvas:hover { transform: scale(1.1); }
+    @keyframes petFloat {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    /* ── Hover float util ── */
+    .hover-float { transition: all 0.3s ease; }
+    .hover-float:hover { transform: translateY(-8px); }
+
+    /* ── Animations on scroll ── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ── Mobile menu ── */
+    #mobileMenu { display: none; }
+    #mobileMenu.open { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<header id="navbar" class="glass">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2">
+      <i class="fa fa-paper-plane text-sky-400 text-xl"></i>
+      <span class="text-xl font-extrabold text-white tracking-tight" style="font-family:'Noto Serif SC',serif">环球旅行家</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#home" class="text-white/80 hover:text-white transition-colors text-sm font-semibold tracking-wide">首页</a>
+      <a href="#destinations" class="text-white/80 hover:text-white transition-colors text-sm font-semibold tracking-wide">目的地</a>
+      <a href="#services" class="text-white/80 hover:text-white transition-colors text-sm font-semibold tracking-wide">服务</a>
+      <a href="#reviews" class="text-white/80 hover:text-white transition-colors text-sm font-semibold tracking-wide">评价</a>
+      <a href="#booking" class="btn-primary text-sm py-2 px-6">立即预订</a>
+    </nav>
+    <button id="menuBtn" class="md:hidden text-white text-2xl">
+      <i class="fa fa-bars"></i>
+    </button>
+  </div>
+  <div id="mobileMenu" class="md:hidden glass-light">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-3">
+      <a href="#home" class="text-slate-800 py-1 font-semibold hover:text-sky-500">首页</a>
+      <a href="#destinations" class="text-slate-800 py-1 font-semibold hover:text-sky-500">目的地</a>
+      <a href="#services" class="text-slate-800 py-1 font-semibold hover:text-sky-500">服务</a>
+      <a href="#reviews" class="text-slate-800 py-1 font-semibold hover:text-sky-500">评价</a>
+      <a href="#booking" class="btn-primary text-center text-sm">立即预订</a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content" style="max-width:800px;margin:0 auto">
+    <div class="hero-badge">
+      <i class="fa fa-star" style="font-size:0.7rem"></i> 全球高端旅行品牌
+    </div>
+    <h1 class="hero-title">探索世界<br><span class="text-gradient">每一个角落</span></h1>
+    <p class="hero-sub">定制高端旅行体验，享受专属服务，让每一次旅行都成为难忘的回忆</p>
+    <div class="hero-btns">
+      <a href="#destinations" class="btn-primary">探索目的地</a>
+      <a href="#booking" class="btn-ghost">定制旅行计划</a>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-num">50+</div>
+        <div class="stat-lbl">热门目的地</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">12,000+</div>
+        <div class="stat-lbl">满意旅客</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-lbl">综合评分</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <div class="scroll-txt">SCROLL</div>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ DESTINATIONS ═══════════════════════════ -->
+<section id="destinations">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <div class="section-label">Popular Destinations</div>
+      <h2 class="section-title">热门目的地</h2>
+      <p class="text-slate-500 mt-3 max-w-xl mx-auto">精选全球最受欢迎的旅游胜地，为你提供独一无二的旅行体验</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="card reveal reveal-delay-1">
+        <div class="card-img">
+          <img src="https://picsum.photos/id/1039/800/600" alt="马尔代夫">
+        </div>
+        <div class="card-badge">🏝️ 海岛度假</div>
+        <div class="card-body">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="text-lg font-extrabold text-slate-900" style="font-family:'Noto Serif SC',serif">马尔代夫</h3>
+            <span class="card-price">¥12,999起</span>
+          </div>
+          <p class="text-slate-500 text-sm leading-relaxed">梦幻海岛，水上别墅，碧海白沙，浪漫度假首选</p>
+          <div class="stars text-sm mt-3">★★★★★ <span class="text-slate-400 ml-1 text-xs">4.9 (2,341)</span></div>
+          <a href="maldives.html" class="card-link">查看详情 <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="card reveal reveal-delay-2">
+        <div class="card-img">
+          <img src="https://picsum.photos/id/1035/800/600" alt="瑞士">
+        </div>
+        <div class="card-badge">🏔️ 山地风光</div>
+        <div class="card-body">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="text-lg font-extrabold text-slate-900" style="font-family:'Noto Serif SC',serif">瑞士</h3>
+            <span class="card-price">¥9,899起</span>
+          </div>
+          <p class="text-slate-500 text-sm leading-relaxed">雪山湖泊，童话小镇，自然风光与人文艺术完美融合</p>
+          <div class="stars text-sm mt-3">★★★★☆ <span class="text-slate-400 ml-1 text-xs">4.7 (1,856)</span></div>
+          <a href="switzerland.html" class="card-link">查看详情 <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="card reveal reveal-delay-3">
+        <div class="card-img">
+          <img src="https://picsum.photos/id/1037/800/600" alt="日本京都">
+        </div>
+        <div class="card-badge">🏯 文化古都</div>
+        <div class="card-body">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="text-lg font-extrabold text-slate-900" style="font-family:'Noto Serif SC',serif">日本京都</h3>
+            <span class="card-price">¥5,699起</span>
+          </div>
+          <p class="text-slate-500 text-sm leading-relaxed">千年古都，樱花红叶，传统日式文化与美食之旅</p>
+          <div class="stars text-sm mt-3">★★★★★ <span class="text-slate-400 ml-1 text-xs">4.9 (3,102)</span></div>
+          <a href="kyoto.html" class="card-link">查看详情 <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ SERVICES ═══════════════════════════ -->
+<section id="services">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <div class="section-label" style="color:#7DD3FC">Our Services</div>
+      <h2 class="section-title light">我们的特色服务</h2>
+      <p class="text-white/50 mt-3 max-w-xl mx-auto">一站式高端旅游服务，让你出行无忧，享受专属VIP体验</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+      <a href="https://flights.ctrip.com" target="_blank" class="service-card reveal reveal-delay-1">
+        <div class="service-icon"><i class="fa fa-plane"></i></div>
+        <h3 class="text-white font-extrabold text-lg mb-2">机票预订</h3>
+        <p class="text-white/55 text-sm leading-relaxed">全球航班一键查询，特价机票，优先选座，头等舱专享服务</p>
+      </a>
+      <a href="https://www.tujia.com" target="_blank" class="service-card reveal reveal-delay-2">
+        <div class="service-icon"><i class="fa fa-hotel"></i></div>
+        <h3 class="text-white font-extrabold text-lg mb-2">酒店住宿</h3>
+        <p class="text-white/55 text-sm leading-relaxed">全球高端酒店任选，专属折扣，免费升级，管家贴心服务</p>
+      </a>
+      <a href="https://www.didiglobal.com" target="_blank" class="service-card reveal reveal-delay-3">
+        <div class="service-icon"><i class="fa fa-car"></i></div>
+        <h3 class="text-white font-extrabold text-lg mb-2">专车接送</h3>
+        <p class="text-white/55 text-sm leading-relaxed">24小时专车服务，专业司机，安全舒适，机场接送无忧</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ REVIEWS ═══════════════════════════ -->
+<section id="reviews">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <div class="section-label">User Reviews</div>
+      <h2 class="section-title">用户真实评价</h2>
+      <p class="text-slate-500 mt-3 max-w-xl mx-auto">来自上万名游客的真实反馈，值得信赖的旅行服务</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      <a href="review-1.html" class="review-card reveal reveal-delay-1">
+        <div class="stars text-lg">★★★★★</div>
+        <p class="review-text">"马尔代夫之旅非常完美！酒店超美，服务贴心，全程没有任何购物安排，真正做到了高端定制体验。"</p>
+        <div class="flex items-center gap-3">
+          <img src="https://picsum.photos/id/64/100/100" alt="张小姐" class="w-12 h-12 rounded-full object-cover ring-2 ring-sky-200">
+          <div>
+            <div class="reviewer-name">张小姐</div>
+            <div class="reviewer-sub">马尔代夫之旅 · 2024年10月</div>
+          </div>
+        </div>
+      </a>
+      <a href="review-2.html" class="review-card reveal reveal-delay-2">
+        <div class="stars text-lg">★★★★★</div>
+        <p class="review-text">"京都行程安排得非常合理，导游专业又热情，吃到了最正宗的日本料理，下次还会选择这里！"</p>
+        <div class="flex items-center gap-3">
+          <img src="https://picsum.photos/id/91/100/100" alt="李先生" class="w-12 h-12 rounded-full object-cover ring-2 ring-violet-200">
+          <div>
+            <div class="reviewer-name">李先生</div>
+            <div class="reviewer-sub">日本京都之旅 · 2024年9月</div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ BOOKING ═══════════════════════════ -->
+<section id="booking">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="booking-box reveal">
+      <div class="text-center mb-8">
+        <div class="section-label">Book Now</div>
+        <h2 class="section-title">立即定制你的旅行</h2>
+        <p class="text-slate-500 mt-2">填写信息，24小时内专属顾问联系你</p>
+      </div>
+      <form id="bookingForm" class="space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <input type="text" placeholder="你的姓名" class="form-input">
+          <input type="tel" placeholder="你的电话" class="form-input">
+        </div>
+        <input type="email" placeholder="你的邮箱" class="form-input">
+        <select class="form-input" style="color:#64748b">
+          <option value="">选择目的地</option>
+          <option value="maldives">🏝️ 马尔代夫</option>
+          <option value="switzerland">🏔️ 瑞士</option>
+          <option value="kyoto">🏯 日本京都</option>
+          <option value="other">✈️ 其他目的地</option>
+        </select>
+        <textarea placeholder="请描述你的旅行需求（人数、预算、特殊要求等）" rows="4" class="form-input" style="resize:none"></textarea>
+        <button type="submit" class="btn-primary w-full text-center py-4 text-base">
+          <i class="fa fa-paper-plane mr-2"></i>提交预订申请
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+<footer>
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+      <div>
+        <div class="flex items-center gap-2 mb-5">
+          <i class="fa fa-paper-plane text-sky-400 text-xl"></i>
+          <span class="text-xl font-extrabold" style="font-family:'Noto Serif SC',serif">环球旅行家</span>
+        </div>
+        <p class="text-white/50 text-sm mb-5">专注高端定制旅游服务，让每段旅程都成为珍贵记忆。</p>
+        <div class="flex gap-3">
+          <a href="#" class="w-9 h-9 rounded-full glass flex items-center justify-center text-white/60 hover:text-sky-400 transition-colors"><i class="fa fa-weixin"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full glass flex items-center justify-center text-white/60 hover:text-sky-400 transition-colors"><i class="fa fa-weibo"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full glass flex items-center justify-center text-white/60 hover:text-sky-400 transition-colors"><i class="fa fa-instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-bold mb-5 text-white/90">快速链接</h4>
+        <a href="#home" class="footer-link text-sm">首页</a>
+        <a href="#destinations" class="footer-link text-sm">目的地</a>
+        <a href="#services" class="footer-link text-sm">服务</a>
+        <a href="#reviews" class="footer-link text-sm">评价</a>
+      </div>
+      <div>
+        <h4 class="font-bold mb-5 text-white/90">联系我们</h4>
+        <div class="space-y-3 text-sm text-white/55">
+          <div class="flex items-center gap-2"><i class="fa fa-phone text-sky-400"></i> 400-123-4567</div>
+          <div class="flex items-center gap-2"><i class="fa fa-envelope text-sky-400"></i> wkw060119@gmail.com</div>
+          <div class="flex items-center gap-2"><i class="fa fa-map text-sky-400"></i> 长治学院北校区</div>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-bold mb-5 text-white/90">订阅优惠</h4>
+        <p class="text-white/50 text-sm mb-4">获取最新旅游特惠信息</p>
+        <div class="flex">
+          <input type="email" placeholder="输入邮箱" class="flex-1 px-4 py-2 rounded-l-xl bg-white/10 border border-white/15 focus:outline-none text-white text-sm placeholder-white/40">
+          <button class="bg-gradient-to-r from-sky-500 to-violet-600 px-4 py-2 rounded-r-xl hover:opacity-90 transition-opacity">
+            <i class="fa fa-paper-plane text-white text-sm"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="pt-6 text-center text-white/30 text-sm">
+      © 2025 环球旅行家 版权所有 · 高端定制旅游平台
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════ AI CHAT ═══════════════════════════ -->
+<div class="fixed bottom-6 right-24 z-[9998] flex flex-col items-end">
+  <div id="aiChatBox" class="hidden w-80 md:w-96 shadow-2xl mb-4 overflow-hidden flex flex-col rounded-2xl border border-sky-200/20" style="height:460px;background:#fff">
+    <div class="flex items-center justify-between p-4" style="background:linear-gradient(135deg,#0EA5E9,#7C3AED)">
+      <div class="flex items-center gap-2 text-white font-bold">
+        <i class="fa fa-robot"></i> 旅行智能顾问
+      </div>
+      <button id="closeAiChat" class="text-white/80 hover:text-white"><i class="fa fa-times"></i></button>
+    </div>
+    <div id="aiChatContent" class="flex-1 p-4 overflow-y-auto chat-scroll space-y-3 text-sm" style="background:#F8FAFC">
+      <div class="bg-slate-100 rounded-xl rounded-tl-none p-3 text-slate-700 text-sm leading-relaxed">
+        你好～我是专属旅行AI顾问 ✨<br>可以为你定制行程、推荐景点、查询旅行预算，随便问！
+      </div>
+    </div>
+    <div class="px-4 py-2 flex flex-wrap gap-2 border-t border-slate-100 bg-white">
+      <button class="aiQuickBtn text-xs px-3 py-1 rounded-full bg-sky-50 text-sky-600 border border-sky-200 hover:bg-sky-100">小众旅行地</button>
+      <button class="aiQuickBtn text-xs px-3 py-1 rounded-full bg-violet-50 text-violet-600 border border-violet-200 hover:bg-violet-100">亲子旅行方案</button>
+      <button class="aiQuickBtn text-xs px-3 py-1 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">出行注意事项</button>
+    </div>
+    <div class="p-3 border-t border-slate-100 flex gap-2 bg-white">
+      <input id="aiInput" type="text" placeholder="输入你的旅行问题..." class="flex-1 px-4 py-2 rounded-full border border-slate-200 focus:outline-none focus:border-sky-400 text-sm">
+      <button id="aiSendBtn" class="w-10 h-10 rounded-full flex items-center justify-center text-white" style="background:linear-gradient(135deg,#0EA5E9,#7C3AED)">
+        <i class="fa fa-paper-plane text-sm"></i>
+      </button>
+    </div>
+  </div>
+  <button id="aiOpenBtn" class="w-14 h-14 rounded-full shadow-xl text-white text-xl flex items-center justify-center transition-all hover:scale-110" style="background:linear-gradient(135deg,#0EA5E9,#7C3AED)">
+    <i class="fa fa-comments"></i>
+  </button>
+</div>
+
+<!-- ═══════════════════════════ 3D DESKTOP PET ═══════════════════════════ -->
+<div id="pet-container" title="点我和我互动！">
+  <div id="pet-bubble" style="display:none"></div>
+  <canvas id="pet-canvas" width="180" height="180"></canvas>
+</div>
+
+<script>
+/* ──────────────────────────────────────────────
+   NAVBAR scroll
+────────────────────────────────────────────── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ──────────────────────────────────────────────
+   Mobile menu
+────────────────────────────────────────────── */
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+  const icon = menuBtn.querySelector('i');
+  icon.className = mobileMenu.classList.contains('open') ? 'fa fa-times' : 'fa fa-bars';
+});
+
+/* ──────────────────────────────────────────────
+   Smooth scroll
+────────────────────────────────────────────── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) {
+      e.preventDefault();
+      window.scrollTo({ top: t.offsetTop - 80, behavior: 'smooth' });
+      mobileMenu.classList.remove('open');
+      menuBtn.querySelector('i').className = 'fa fa-bars';
+    }
+  });
+});
+
+/* ──────────────────────────────────────────────
+   Booking form
+────────────────────────────────────────────── */
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  alert('提交成功！我们会在24小时内与你联系～');
+  this.reset();
+});
+
+/* ──────────────────────────────────────────────
+   Scroll reveal
+────────────────────────────────────────────── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(el => {
+    if (el.isIntersecting) { el.target.classList.add('visible'); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ──────────────────────────────────────────────
+   AI Chat
+────────────────────────────────────────────── */
+const aiOpenBtn  = document.getElementById('aiOpenBtn');
+const aiChatBox  = document.getElementById('aiChatBox');
+const closeAiChat = document.getElementById('closeAiChat');
+const aiSendBtn  = document.getElementById('aiSendBtn');
+const aiInput    = document.getElementById('aiInput');
+const aiContent  = document.getElementById('aiChatContent');
+
+aiOpenBtn.onclick  = () => aiChatBox.classList.toggle('hidden');
+closeAiChat.onclick = () => aiChatBox.classList.add('hidden');
+document.querySelectorAll('.aiQuickBtn').forEach(b => {
+  b.onclick = () => { aiInput.value = b.innerText; sendAiMsg(); };
+});
+aiSendBtn.onclick = sendAiMsg;
+aiInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendAiMsg(); });
+
+function getAiReply(text) {
+  const m = text.trim().toLowerCase();
+  if (m.includes('小众') || m.includes('人少')) return '🌿 小众宝藏：国内沙溪/平潭/松阳，海外仙本那/帕劳，欧洲斯洛文尼亚。人少景美，性价比超高！';
+  if (m.includes('亲子') || m.includes('孩子'))  return '👨‍👩‍👧 亲子推荐：冲绳亲子乐园、大阪环球影城、新加坡圣淘沙。适合3-12岁小朋友，玩得尽兴！';
+  if (m.includes('注意') || m.includes('攻略'))  return '📌 出行必备：有效证件、充电宝、常备药品、提前查天气，建议购买旅行保险~';
+  if (m.includes('马尔代夫'))                     return '🏝️ 马尔代夫：¥12,999起，水上别墅、蓝洞浮潜、日落游船，适合蜜月/周年纪念！';
+  if (m.includes('瑞士'))                         return '🏔️ 瑞士：少女峰、琉森湖、因特拉肯，旺季¥9,899起，适合7-9月出行。';
+  if (m.includes('京都') || m.includes('日本'))   return '🏯 京都：伏见稻荷、岚山竹林、祗园花见小路，¥5,699起，春赏樱秋赏枫！';
+  if (m.includes('预算') || m.includes('多少钱')) return '💰 参考预算：国内3日游2000-5000元，东南亚5000-8000元，欧美日韩8000元以上。';
+  if (m.includes('你好') || m.includes('hi'))     return '哈喽😊！你好！想去哪里玩？告诉我目的地、人数、预算，我来帮你定制专属方案！';
+  return '我在呢～告诉我想去哪里、大概预算、几个人出行，我帮你规划最完美的旅程！✈️';
+}
+
+function sendAiMsg() {
+  const msg = aiInput.value.trim(); if (!msg) return;
+  aiContent.innerHTML += `<div class="flex justify-end"><div class="text-white rounded-xl rounded-tr-none p-3 max-w-[85%] text-sm" style="background:linear-gradient(135deg,#0EA5E9,#7C3AED)">${msg}</div></div>`;
+  aiInput.value = '';
+  aiContent.innerHTML += `<div id="typingBox" class="flex"><div class="bg-slate-100 rounded-xl rounded-tl-none p-3 flex gap-1"><span class="typing-dot" style="color:#94A3B8">●</span><span class="typing-dot" style="animation-delay:.2s;color:#94A3B8">●</span><span class="typing-dot" style="animation-delay:.4s;color:#94A3B8">●</span></div></div>`;
+  aiContent.scrollTop = aiContent.scrollHeight;
+  setTimeout(() => {
+    document.getElementById('typingBox')?.remove();
+    aiContent.innerHTML += `<div class="flex"><div class="bg-slate-100 rounded-xl rounded-tl-none p-3 max-w-[85%] text-slate-700 text-sm leading-relaxed">${getAiReply(msg)}</div></div>`;
+    aiContent.scrollTop = aiContent.scrollHeight;
+  }, 800);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   INTERACTIVE DESKTOP PET v2 — Globe-Cat with full interactivity
+   • Eyes track mouse cursor in real-time
+   • Click: burst particles + shake + mood change + messages
+   • Double-click: spin + rainbow flash
+   • Hover: glow ring + tail wag speed up
+   • Drag: pet follows cursor while dragging
+   • Proximity: pet reacts when cursor is near
+   • Auto idle animations & bubble messages
+══════════════════════════════════════════════════════════════ */
+(function () {
+  const canvas = document.getElementById('pet-canvas');
+  const ctx    = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const CX = W / 2, CY = H / 2;
+  const s = 0.88; // scale
+
+  /* ── State ── */
+  let t = 0;
+  let eyeBlink = 0, blinkTimer = 0;
+  let mood = 'happy'; // happy | sleepy | excited | love | surprised
+  let moodTimer = 0;
+  const AUTO_MOODS = ['happy', 'sleepy', 'excited'];
+  let autoMoodIdx = 0;
+
+  // Mouse tracking
+  let mouseX = -9999, mouseY = -9999;  // page coords
+  let localMX = CX, localMY = CY;     // relative to canvas centre
+  let isHovering = false;
+
+  // Click effects
+  let shakeX = 0, shakeY = 0, shakePow = 0;
+  let spinAngle = 0, spinSpeed = 0;
+  let glowPulse = 0;       // 0–1, fades out
+  let rainbowFlash = 0;    // 0–1, fades
+  let heartPop = 0;        // 0–1, fades
+  let clickCount = 0;
+
+  // Drag
+  let isDragging = false;
+  let dragOffX = 0, dragOffY = 0;
+  const petEl = document.getElementById('pet-container');
+
+  // Particles
+  const particles = [];
+
+  // Bubble
+  const bubble   = document.getElementById('pet-bubble');
+  const container = document.getElementById('pet-container');
+  let bubbleVisible = false;
+  let msgIdx = 0;
+
+  const CLICK_MSGS = [
+    '哇！好痒～别戳我！😆',
+    '我要去马尔代夫！🏝️',
+    '带我飞！✈️',
+    '嘿嘿，你喜欢我吗？😊',
+    '旅行让心灵自由！🌍',
+    '我想看极光！🌌',
+    '一起去京都赏樱花吧！🌸',
+    '选我！我来帮你规划！🗺️',
+  ];
+  const AUTO_MSGS = [
+    '嗨！带我去旅行吧！✈️',
+    '马尔代夫超美的哦～🏝️',
+    '记得买旅行保险哦😊',
+    '我帮你规划路线！🗺️',
+    '双击我有惊喜哦～ ✨',
+    '拖我到任意位置！🐱',
+  ];
+
+  /* ── Bubble ── */
+  function showBubble(text, duration = 3000) {
+    bubble.textContent = text;
+    bubble.style.display = 'block';
+    bubbleVisible = true;
+    clearTimeout(showBubble._timer);
+    showBubble._timer = setTimeout(() => {
+      bubble.style.display = 'none';
+      bubbleVisible = false;
+    }, duration);
+  }
+
+  setInterval(() => {
+    if (!bubbleVisible && !isDragging) {
+      showBubble(AUTO_MSGS[msgIdx % AUTO_MSGS.length]);
+      msgIdx++;
+    }
+  }, 7000);
+
+  /* ── Particles ── */
+  const EMOJIS = ['✈️','🌸','⭐','💫','🗺️','🏝️','🎉','💖','🌈','🎊'];
+  function spawnParticles(n, cx, cy, type = 'normal') {
+    for (let i = 0; i < n; i++) {
+      const angle = (Math.PI * 2 / n) * i + Math.random() * 0.5;
+      const speed = type === 'big' ? 3 + Math.random() * 4 : 1.5 + Math.random() * 3;
+      particles.push({
+        x: cx, y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - (type === 'big' ? 2 : 1),
+        life: 1,
+        decay: 0.018 + Math.random() * 0.015,
+        size: type === 'big' ? 14 + Math.random() * 8 : 8 + Math.random() * 6,
+        emoji: EMOJIS[Math.floor(Math.random() * EMOJIS.length)],
+        rot: Math.random() * Math.PI * 2,
+        rotV: (Math.random() - 0.5) * 0.15,
+        color: `hsl(${Math.random()*360},90%,65%)`,
+        type,
+      });
+    }
+  }
+
+  function updateParticles() {
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x  += p.vx; p.y  += p.vy;
+      p.vy += 0.12; // gravity
+      p.vx *= 0.97;
+      p.rot += p.rotV;
+      p.life -= p.decay;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+  }
+
+  function drawParticles() {
+    particles.forEach(p => {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      if (p.emoji) {
+        ctx.font = `${p.size}px serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.emoji, 0, 0);
+      } else {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+  }
+
+  /* ── Mouse tracking ── */
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    const rect = canvas.getBoundingClientRect();
+    // Convert to canvas-local coords (centre-relative)
+    localMX = (e.clientX - rect.left) - CX;
+    localMY = (e.clientY - rect.top)  - CY;
+
+    if (isDragging) {
+      // Move the container
+      const newRight = window.innerWidth  - e.clientX - dragOffX;
+      const newBottom = window.innerHeight - e.clientY - dragOffY;
+      petEl.style.right  = Math.max(4, newRight)  + 'px';
+      petEl.style.bottom = Math.max(4, newBottom) + 'px';
+    }
+  });
+
+  /* ── Hover ── */
+  canvas.addEventListener('mouseenter', () => { isHovering = true; });
+  canvas.addEventListener('mouseleave', () => { isHovering = false; });
+
+  /* ── Click ── */
+  canvas.addEventListener('click', () => {
+    clickCount++;
+    // Mood cycle (skip sleepy on click)
+    const clickMoods = ['happy','excited','love','surprised'];
+    mood = clickMoods[clickCount % clickMoods.length];
+    moodTimer = 0;
+
+    // Shake
+    shakePow = 8;
+    // Glow
+    glowPulse = 1;
+    // Heart pop
+    heartPop = 1;
+    // Particles from canvas centre
+    const rect = canvas.getBoundingClientRect();
+    spawnParticles(10, rect.left + CX, rect.top + CY + 60);
+
+    showBubble(CLICK_MSGS[clickCount % CLICK_MSGS.length]);
+  });
+
+  /* ── Double-click: spin + rainbow ── */
+  canvas.addEventListener('dblclick', () => {
+    spinSpeed = 0.35;
+    rainbowFlash = 1;
+    mood = 'excited';
+    moodTimer = 0;
+    const rect = canvas.getBoundingClientRect();
+    spawnParticles(22, rect.left + CX, rect.top + CY + 60, 'big');
+    showBubble('哇！转转转！好晕哦～ 🌈✨', 2500);
+  });
+
+  /* ── Drag ── */
+  canvas.addEventListener('mousedown', e => {
+    isDragging = true;
+    const rect = petEl.getBoundingClientRect();
+    dragOffX = e.clientX - rect.left - rect.width  / 2;
+    dragOffY = e.clientY - rect.top  - rect.height / 2;
+    canvas.style.cursor = 'grabbing';
+  });
+  document.addEventListener('mouseup', () => {
+    if (isDragging) {
+      isDragging = false;
+      canvas.style.cursor = 'pointer';
+      showBubble('放下我啦！头好晕～ 😵', 2000);
+    }
+  });
+
+  /* ── Auto mood cycle ── */
+  setInterval(() => {
+    if (mood !== 'love' && mood !== 'surprised') {
+      autoMoodIdx = (autoMoodIdx + 1) % AUTO_MOODS.length;
+      mood = AUTO_MOODS[autoMoodIdx];
+    }
+  }, 8000);
+
+  /* ════════════════════════════════
+     DRAW FUNCTIONS
+  ════════════════════════════════ */
+  function drawGlowRing(ox, oy) {
+    if (!isHovering && glowPulse <= 0) return;
+    const alpha  = isHovering ? 0.25 + Math.sin(t * 0.08) * 0.1 : glowPulse * 0.5;
+    const radius = isHovering ? 38 * s + Math.sin(t * 0.1) * 3 : 38 * s + (1 - glowPulse) * 14;
+    const color  = rainbowFlash > 0
+      ? `hsl(${(t * 5) % 360},100%,60%)`
+      : '#0EA5E9';
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = isHovering ? 3 : 4;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 16;
+    ctx.beginPath();
+    ctx.arc(CX + ox, CY + oy, radius, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+    if (glowPulse > 0) glowPulse -= 0.025;
+  }
+
+  function drawBody(ox, oy) {
+    // Shadow
+    ctx.save(); ctx.globalAlpha = isDragging ? 0.08 : 0.18;
+    ctx.fillStyle = '#0EA5E9';
+    ctx.beginPath();
+    ctx.ellipse(CX + ox, CY + oy + 36 * s, 28 * s, isDragging ? 4 * s : 7 * s, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.restore();
+
+    // Rainbow body on flash
+    const hue = rainbowFlash > 0 ? (t * 4) % 360 : null;
+
+    const grad = ctx.createRadialGradient(
+      CX + ox - 10 * s, CY + oy - 10 * s, 4 * s,
+      CX + ox, CY + oy, 36 * s
+    );
+    if (hue !== null) {
+      grad.addColorStop(0, `hsl(${hue},100%,85%)`);
+      grad.addColorStop(0.5,`hsl(${(hue+60)%360},100%,60%)`);
+      grad.addColorStop(1,  `hsl(${(hue+120)%360},100%,40%)`);
+    } else {
+      grad.addColorStop(0, '#BAE6FD');
+      grad.addColorStop(0.5,'#38BDF8');
+      grad.addColorStop(1,  '#0369A1');
+    }
+    ctx.beginPath();
+    ctx.arc(CX + ox, CY + oy, 34 * s, 0, Math.PI * 2);
+    ctx.fillStyle = grad; ctx.fill();
+
+    // Globe ring
+    ctx.save(); ctx.globalAlpha = 0.35; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3 * s;
+    ctx.beginPath(); ctx.ellipse(CX+ox, CY+oy, 34*s, 10*s, -0.3, 0, Math.PI*2); ctx.stroke();
+    ctx.restore();
+
+    // Continents
+    ctx.save(); ctx.globalAlpha = 0.45; ctx.fillStyle = '#34D399';
+    ctx.beginPath(); ctx.ellipse(CX+ox-8*s, CY+oy-4*s, 9*s, 7*s, 0.4, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(CX+ox+10*s, CY+oy+6*s, 7*s, 5*s, -0.3, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+
+    // Highlight
+    ctx.save(); ctx.globalAlpha = 0.6; ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.ellipse(CX+ox-10*s, CY+oy-14*s, 7*s, 4*s, -0.5, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+
+    if (rainbowFlash > 0) rainbowFlash -= 0.018;
+  }
+
+  function drawEars(ox, oy) {
+    // Ears perk up when hovered
+    const perk = isHovering ? -4 * s : 0;
+    [[-20,-30,-0.6],[20,-30,0.6]].forEach(([ex, ey, rot]) => {
+      ctx.save();
+      ctx.translate(CX+ox+ex*s, CY+oy+ey*s + perk);
+      ctx.rotate(rot + (isDragging ? Math.sin(t*0.3)*0.1 : 0));
+      ctx.fillStyle = '#0EA5E9';
+      ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(-8*s,-16*s); ctx.lineTo(8*s,-16*s); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#BAE6FD';
+      ctx.beginPath(); ctx.moveTo(0,-3*s); ctx.lineTo(-5*s,-13*s); ctx.lineTo(5*s,-13*s); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    });
+  }
+
+  function getEyeGazeOffset(dx) {
+    // Compute how much the pupil should shift towards the mouse
+    const rect = canvas.getBoundingClientRect();
+    const bodyX = rect.left + CX;
+    const bodyY = rect.top  + CY;
+    const diffX = mouseX - (bodyX + dx * s);
+    const diffY = mouseY - bodyY;
+    const dist  = Math.sqrt(diffX*diffX + diffY*diffY) || 1;
+    const maxShift = 2.5 * s;
+    return {
+      px: (diffX / dist) * Math.min(maxShift, dist * 0.06),
+      py: (diffY / dist) * Math.min(maxShift, dist * 0.06),
+    };
+  }
+
+  function drawFace(ox, oy) {
+    const ex = CX + ox, ey = CY + oy;
+
+    /* Blink */
+    blinkTimer++;
+    const blinkInterval = mood === 'sleepy' ? 60 : 140;
+    if (blinkTimer > blinkInterval) { eyeBlink = 1; if (blinkTimer > blinkInterval + 5) { eyeBlink = 0; blinkTimer = 0; } }
+
+    /* Eyes */
+    const eyeOffsets = [[-11,-4],[11,-4]];
+    eyeOffsets.forEach(([dx, dy]) => {
+      const eyeX = ex + dx*s, eyeY = ey + dy*s;
+
+      if (eyeBlink || mood === 'love') {
+        // Blink / love — heart eyes
+        if (mood === 'love') {
+          ctx.font = `${12*s}px serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
+          ctx.fillText('❤️', eyeX, eyeY);
+        } else {
+          ctx.strokeStyle='#0F172A'; ctx.lineWidth=2.5*s; ctx.lineCap='round';
+          ctx.beginPath(); ctx.moveTo(eyeX-5*s, eyeY); ctx.lineTo(eyeX+5*s, eyeY); ctx.stroke();
+        }
+        return;
+      }
+
+      // Surprised — wide eyes
+      const eyeRY = mood === 'surprised' ? 7*s : mood === 'sleepy' ? 3.5*s : 6*s;
+
+      // Eye white
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.ellipse(eyeX, eyeY, 6*s, eyeRY, 0, 0, Math.PI*2); ctx.fill();
+
+      // --- Mouse-tracking pupil ---
+      const gaze = getEyeGazeOffset(dx);
+      const pupilX = eyeX + gaze.px;
+      const pupilY = eyeY + gaze.py;
+      const pupilRX = mood === 'surprised' ? 4*s : 3.5*s;
+      const pupilRY = mood === 'sleepy' ? 2*s : pupilRX;
+
+      ctx.fillStyle = '#0F172A';
+      ctx.beginPath(); ctx.ellipse(pupilX, pupilY, pupilRX, pupilRY, 0, 0, Math.PI*2); ctx.fill();
+
+      // Shine (offset from pupil)
+      ctx.fillStyle='#fff';
+      ctx.beginPath(); ctx.ellipse(pupilX+1.5*s, pupilY-1.5*s, 1.5*s, 1.5*s, 0, 0, Math.PI*2); ctx.fill();
+
+      // Excited ★ overlay
+      if (mood === 'excited') {
+        ctx.fillStyle='#FBBF24'; ctx.font=`${9*s}px serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.fillText('★', eyeX, eyeY);
+      }
+    });
+
+    /* Cheeks — flush redder when love/excited */
+    const cheekAlpha = (mood==='love'||mood==='excited') ? 0.7 : 0.5;
+    ctx.save(); ctx.globalAlpha = cheekAlpha; ctx.fillStyle='#FB7185';
+    ctx.beginPath(); ctx.ellipse(ex-17*s, ey+5*s, 8*s, 5*s, 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(ex+17*s, ey+5*s, 8*s, 5*s, 0, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+
+    /* Mouth */
+    ctx.strokeStyle='#0F172A'; ctx.lineWidth=2*s; ctx.lineCap='round';
+    if (mood==='happy'||mood==='excited'||mood==='love') {
+      ctx.beginPath(); ctx.moveTo(ex-7*s,ey+10*s); ctx.quadraticCurveTo(ex,ey+17*s,ex+7*s,ey+10*s); ctx.stroke();
+    } else if (mood==='surprised') {
+      ctx.beginPath(); ctx.arc(ex, ey+12*s, 5*s, 0, Math.PI); ctx.stroke();
+    } else {
+      // sleepy straight
+      ctx.beginPath(); ctx.moveTo(ex-6*s,ey+12*s); ctx.lineTo(ex+6*s,ey+12*s); ctx.stroke();
+      ctx.save(); ctx.globalAlpha=0.6; ctx.fillStyle='#7C3AED';
+      ctx.font=`bold ${10*s}px sans-serif`; ctx.textAlign='center';
+      ctx.fillText('z', ex+22*s, ey-20*s);
+      ctx.font=`bold ${7*s}px sans-serif`;
+      ctx.fillText('z', ex+28*s, ey-28*s);
+      ctx.restore();
+    }
+
+    /* Whiskers */
+    ctx.strokeStyle='rgba(15,23,42,0.35)'; ctx.lineWidth=1.5*s;
+    [[-28,6,-10,8],[-28,12,-10,11],[28,6,10,8],[28,12,10,11]].forEach(([x1,y1,x2,y2])=>{
+      ctx.beginPath(); ctx.moveTo(ex+x1*s,ey+y1*s); ctx.lineTo(ex+x2*s,ey+y2*s); ctx.stroke();
+    });
+
+    /* Nose */
+    ctx.fillStyle='#FB7185';
+    ctx.beginPath(); ctx.moveTo(ex,ey+7*s); ctx.lineTo(ex-3*s,ey+4*s); ctx.lineTo(ex+3*s,ey+4*s); ctx.closePath(); ctx.fill();
+
+    /* Orbiting plane */
+    ctx.save();
+    ctx.translate(ex, ey);
+    const orbitR = 38*s + Math.sin(t*0.05)*3;
+    const orbitAngle = t * 0.03 + (spinAngle);
+    ctx.translate(Math.cos(orbitAngle)*orbitR, Math.sin(orbitAngle)*orbitR*0.4 - 10*s);
+    ctx.rotate(orbitAngle + Math.PI/2);
+    ctx.font=`${13*s}px serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('✈', 0, 0);
+    ctx.restore();
+
+    /* Heart pop effect */
+    if (heartPop > 0) {
+      const hp = heartPop;
+      ctx.save();
+      ctx.globalAlpha = hp;
+      ctx.font = `${(1.2-hp)*30*s}px serif`;
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText('💖', ex, ey - (1-hp)*30*s - 40*s);
+      ctx.restore();
+      heartPop -= 0.022;
+    }
+  }
+
+  function drawTail(ox, oy) {
+    // Wag faster when hovering / dragging
+    const speed = isDragging ? 0.15 : isHovering ? 0.1 : 0.06;
+    const amp   = isDragging ? 28 : 18;
+    const tailSwing = Math.sin(t * speed) * amp;
+    ctx.strokeStyle='#0EA5E9'; ctx.lineWidth=5*s; ctx.lineCap='round';
+    ctx.beginPath();
+    ctx.moveTo(CX+ox+30*s, CY+oy+10*s);
+    ctx.quadraticCurveTo(CX+ox+45*s+tailSwing*s, CY+oy+25*s, CX+ox+36*s+tailSwing*0.7*s, CY+oy+38*s);
+    ctx.stroke();
+    ctx.fillStyle='#BAE6FD';
+    ctx.beginPath();
+    ctx.ellipse(CX+ox+36*s+tailSwing*0.7*s, CY+oy+38*s, 5*s, 5*s, 0, 0, Math.PI*2);
+    ctx.fill();
+  }
+
+  function drawPaws(ox, oy) {
+    // Paws wiggle when dragging
+    const wiggle = isDragging ? Math.sin(t*0.2)*4 : 0;
+    [[-14,28],[14,28]].forEach(([dx,dy],i)=>{
+      const py = CY+oy+dy*s + (i===0?wiggle:-wiggle);
+      ctx.fillStyle='#38BDF8';
+      ctx.beginPath(); ctx.ellipse(CX+ox+dx*s, py, 8*s, 5*s, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle='#BAE6FD';
+      [-4,0,4].forEach(tx=>{
+        ctx.beginPath(); ctx.ellipse(CX+ox+dx*s+tx*s, py-2*s, 2*s, 2*s, 0, 0, Math.PI*2); ctx.fill();
+      });
+    });
+  }
+
+  /* ── Main draw loop ── */
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Idle float
+    const floatY = Math.sin(t * 0.025) * 6;
+    const floatX = Math.cos(t * 0.017) * 2;
+
+    // Shake decay
+    if (shakePow > 0.2) {
+      shakeX = (Math.random()-0.5)*shakePow;
+      shakeY = (Math.random()-0.5)*shakePow;
+      shakePow *= 0.85;
+    } else { shakeX=0; shakeY=0; shakePow=0; }
+
+    // Spin decay
+    if (spinSpeed > 0.005) {
+      spinAngle += spinSpeed;
+      spinSpeed  *= 0.97;
+    }
+
+    const ox = floatX + shakeX;
+    const oy = floatY + shakeY;
+
+    // Apply spin transform
+    if (spinSpeed > 0.005) {
+      ctx.save();
+      ctx.translate(CX, CY);
+      ctx.rotate(spinAngle * 0.1);
+      ctx.translate(-CX, -CY);
+    }
+
+    drawGlowRing(ox, oy);
+    drawTail(ox, oy);
+    drawBody(ox, oy);
+    drawEars(ox, oy);
+    drawPaws(ox, oy);
+    drawFace(ox, oy);
+
+    if (spinSpeed > 0.005) ctx.restore();
+
+    // Particles are drawn in page-space overlay; use separate canvas logic or skip
+    // (We spawn them as DOM via absolute pos — simpler for cross-page coords)
+
+    t++;
+    requestAnimationFrame(draw);
+  }
+
+  /* ── Floating emoji particles as DOM elements ── */
+  canvas.addEventListener('click', e => {
+    const emojis = ['✈️','🌸','💫','⭐','🎉','🏝️','💖'];
+    for (let i = 0; i < 8; i++) {
+      const el = document.createElement('div');
+      el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      el.style.cssText = `
+        position:fixed;left:${e.clientX}px;top:${e.clientY}px;
+        font-size:${18+Math.random()*12}px;pointer-events:none;z-index:99999;
+        transition:none;will-change:transform,opacity;
+      `;
+      document.body.appendChild(el);
+      const angle = (Math.PI*2/8)*i + Math.random()*0.4;
+      const dist  = 50 + Math.random()*60;
+      let frame = 0, maxFrames = 45;
+      (function anim() {
+        frame++;
+        const progress = frame/maxFrames;
+        const ease = 1 - progress*progress;
+        el.style.transform = `translate(${Math.cos(angle)*dist*progress}px,
+          ${Math.sin(angle)*dist*progress - 30*progress}px)`;
+        el.style.opacity = ease;
+        if (frame < maxFrames) requestAnimationFrame(anim);
+        else el.remove();
+      })();
+    }
+  });
+
+  canvas.addEventListener('dblclick', e => {
+    // Starburst on double click
+    const stars = ['🌟','✨','💥','🌈','🎊','🎆'];
+    for (let i = 0; i < 14; i++) {
+      const el = document.createElement('div');
+      el.textContent = stars[Math.floor(Math.random()*stars.length)];
+      el.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;
+        font-size:${20+Math.random()*16}px;pointer-events:none;z-index:99999;`;
+      document.body.appendChild(el);
+      const angle = (Math.PI*2/14)*i;
+      const dist  = 70 + Math.random()*80;
+      let fr = 0, max = 55;
+      (function anim() {
+        fr++;
+        const p = fr/max, ease = 1-p*p;
+        el.style.transform = `translate(${Math.cos(angle)*dist*p}px,${Math.sin(angle)*dist*p - 20*p}px) scale(${0.5+ease*0.8}) rotate(${fr*8}deg)`;
+        el.style.opacity = ease;
+        if (fr < max) requestAnimationFrame(anim); else el.remove();
+      })();
+    }
+  });
+
+  /* ── Cursor proximity reaction ── */
+  setInterval(() => {
+    const rect = canvas.getBoundingClientRect();
+    const petCX = rect.left + CX, petCY = rect.top + CY;
+    const dist = Math.sqrt((mouseX-petCX)**2 + (mouseY-petCY)**2);
+    if (dist < 80 && dist > 10 && !isHovering && mood !== 'love') {
+      mood = 'surprised';
+    } else if (dist >= 80 && mood === 'surprised') {
+      mood = 'happy';
+    }
+  }, 300);
+
+  // Greeting bubble
+  setTimeout(() => showBubble('嗨！点我互动，双击有惊喜！ ✨', 3500), 2000);
+  draw();
+})();
+</script>
+</body>
+</html>
